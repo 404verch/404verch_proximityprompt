@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Proximity Prompt (Browser Preview)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-theme="neon">
+  <div class="bg" aria-hidden="true">
+    <div class="bg-noise" aria-hidden="true"></div>
+    <div class="bg-vignette" aria-hidden="true"></div>
+  </div>
+
+  <!-- PROMPT -->
+  <div id="prompt-root" class="prompt-hidden">
+    <div class="prompt-wrapper">
+      <div class="prompt-container">
+        <div class="prompt-key">
+          <span id="prompt-key-text">E</span>
+        </div>
+
+        <div class="prompt-body">
+          <div class="prompt-object" id="prompt-object">Object</div>
+          <div class="prompt-action" id="prompt-action">Interact</div>
+          <div class="prompt-progress-bar">
+            <div class="prompt-progress-fill" id="prompt-progress-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="prompt-shadow"></div>
+    </div>
+  </div>
+
+  <!-- OPTIONAL: PREVIEW CONTROLS (press H to hide) -->
+  <aside class="controls" id="controls">
+    <div class="controls-head">
+      <div>
+        <div class="controls-title">Prompt Preview</div>
+        <div class="controls-sub">Hotkeys: <kbd>H</kbd> hide UI, <kbd>P</kbd> toggle hold, <kbd>C</kbd> toggle canUse</div>
+      </div>
+      <button class="btn" id="hideUiBtn" type="button">Hide UI (H)</button>
+    </div>
+
+    <div class="grid">
+      <label class="field">
+        <span>Key</span>
+        <input id="uiKey" type="text" maxlength="2" value="E" />
+      </label>
+
+      <label class="field">
+        <span>Object</span>
+        <input id="uiObject" type="text" value="Object" />
+      </label>
+
+      <label class="field">
+        <span>Action</span>
+        <input id="uiAction" type="text" value="Interact" />
+      </label>
+
+      <label class="field">
+        <span>Theme</span>
+        <select id="uiTheme">
+          <option value="neon" selected>Neon Dark</option>
+          <option value="slate">Slate</option>
+          <option value="sunset">Sunset</option>
+          <option value="forest">Forest</option>
+          <option value="transparent">Transparent</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span>Scale</span>
+        <input id="uiScale" type="range" min="0.6" max="1.6" step="0.01" value="1.0" />
+      </label>
+
+      <label class="field">
+        <span>Progress</span>
+        <input id="uiProgress" type="range" min="0" max="1" step="0.01" value="0" />
+      </label>
+
+      <label class="field">
+        <span>X (0–1)</span>
+        <input id="uiX" type="range" min="0" max="1" step="0.01" value="0.5" />
+      </label>
+
+      <label class="field">
+        <span>Y (0–1)</span>
+        <input id="uiY" type="range" min="0" max="1" step="0.01" value="0.5" />
+      </label>
+
+      <label class="check">
+        <input id="uiCanUse" type="checkbox" checked />
+        <span>canUse</span>
+      </label>
+
+      <label class="check">
+        <input id="uiHold" type="checkbox" />
+        <span>hold</span>
+      </label>
+
+      <div class="row">
+        <button class="btn" id="resetBtn" type="button">Reset</button>
+        <button class="btn" id="showBtn" type="button">Show</button>
+        <button class="btn" id="hideBtn" type="button">Hide</button>
+      </div>
+    </div>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>
